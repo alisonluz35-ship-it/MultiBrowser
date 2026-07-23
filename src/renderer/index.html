@@ -1,0 +1,106 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>MultiBrowser MVP</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+</head>
+
+<body>
+  <header>
+    <h1>MultiBrowser MVP</h1>
+
+    <p>
+      Perfis persistentes, mÃºltiplas abas e
+      espelhamento bÃ¡sico.
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Novo perfil</h2>
+
+      <div class="grid">
+        <label>
+          Nome do perfil
+
+          <input
+            id="name"
+            placeholder="Ex.: Perfil de teste"
+          >
+        </label>
+
+        <label>
+          Velocidade visual
+
+          <select id="speed">
+            <option value="1">1x</option>
+            <option value="2">2x</option>
+            <option value="5">5x</option>
+            <option value="10">10x</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        URLs â€” uma por linha
+
+        <textarea
+          id="urls"
+          rows="6"
+          placeholder="https://example.com&#10;https://example.org"
+        ></textarea>
+      </label>
+
+      <label class="check">
+        <input
+          type="checkbox"
+          id="mirror"
+        >
+
+        Ativar modo espelhado. A primeira aba
+        tenta controlar as demais.
+      </label>
+
+      <button id="create">
+        Criar perfil
+      </button>
+
+      <p id="message"></p>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>Perfis</h2>
+
+        <button
+          class="secondary"
+          id="refresh"
+        >
+          Atualizar
+        </button>
+      </div>
+
+      <div id="profiles"></div>
+    </section>
+
+    <section class="notice">
+      O espelhamento deve ser utilizado somente
+      em pÃ¡ginas prÃ³prias, ambientes de teste ou
+      operaÃ§Ãµes autorizadas.
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

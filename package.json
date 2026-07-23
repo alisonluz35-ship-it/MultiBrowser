@@ -1,0 +1,33 @@
+{
+  "name": "multibrowser-mvp",
+  "version": "1.0.0",
+  "description": "Gerenciador de perfis persistentes com Electron e Playwright",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win"
+  },
+  "license": "MIT",
+  "build": {
+    "appId": "com.multibrowser.mvp",
+    "productName": "MultiBrowser MVP",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "dependencies": {
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3",
+    "playwright": "^1.61.1"
+  }
+}
