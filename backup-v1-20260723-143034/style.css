@@ -1,0 +1,171 @@
+﻿:root {
+  font-family: Arial, sans-serif;
+  color: #e8eefc;
+  background: #0d1220;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0d1220;
+}
+
+header {
+  padding: 28px 40px;
+  background: #151d31;
+  border-bottom: 1px solid #263250;
+}
+
+header h1 {
+  margin: 0 0 6px;
+}
+
+header p {
+  margin: 0;
+  color: #9eabc4;
+}
+
+main {
+  max-width: 1050px;
+  margin: 28px auto;
+  padding: 0 20px 40px;
+}
+
+.card {
+  background: #151d31;
+  border: 1px solid #263250;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 15px;
+  color: #b9c4d9;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid #34425f;
+  border-radius: 9px;
+  padding: 11px 12px;
+  background: #0e1525;
+  color: #ffffff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.check input {
+  width: auto;
+  margin: 0;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 16px;
+  cursor: pointer;
+  background: #5c7cfa;
+  color: white;
+  font-weight: 700;
+}
+
+button.secondary {
+  background: #2a3856;
+}
+
+button.danger {
+  background: #b23b4a;
+}
+
+button.close {
+  background: #6c4db2;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid #263250;
+}
+
+.profile:first-child {
+  border-top: 0;
+}
+
+.profile h3 {
+  margin: 0 0 6px;
+}
+
+.profile p {
+  margin: 3px 0;
+  color: #9eabc4;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.notice {
+  color: #aeb9cd;
+  background: #11192b;
+  border-left: 4px solid #5c7cfa;
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+
+#message {
+  min-height: 20px;
+  color: #9fd3a8;
+}
+
+.empty {
+  color: #9eabc4;
+  padding: 12px 0;
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,4 +1,4 @@
-﻿const { app, BrowserWindow, ipcMain } = require("electron");
+const { app, BrowserWindow, ipcMain } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs");
 const crypto = require("node:crypto");
@@ -361,6 +361,41 @@ app.whenReady().then(() => {
     return profile;
   });
 
+
+  ipcMain.handle("profiles:update", (_event, id, input) => {
+    const profiles = readProfiles();
+    const index = profiles.findIndex(profile => profile.id === id);
+
+    if (index === -1) {
+      throw new Error("Perfil nÃ£o encontrado.");
+    }
+
+    if (runningProfiles.has(id)) {
+      throw new Error(
+        "Feche o perfil antes de editar suas configuraÃ§Ãµes."
+      );
+    }
+
+    profiles[index] = {
+      ...profiles[index],
+      name:
+        String(input.name || "").trim() ||
+        profiles[index].name,
+      urls: Array.isArray(input.urls)
+        ? input.urls
+        : profiles[index].urls,
+      speed: Math.min(
+        Math.max(Number(input.speed) || 1, 0.25),
+        10
+      ),
+      mirror: Boolean(input.mirror),
+      updatedAt: new Date().toISOString()
+    };
+
+    writeProfiles(profiles);
+
+    return profiles[index];
+  });
   ipcMain.handle("profiles:delete", async (_event, id) => {
     const context = runningProfiles.get(id);
 
@@ -430,3 +465,4 @@ app.on("window-all-closed", async () => {
     app.quit();
   }
 });
+

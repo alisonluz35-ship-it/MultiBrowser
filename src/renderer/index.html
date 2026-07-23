@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -8,7 +8,7 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>MultiBrowser MVP</title>
+  <title>MultiBrowser</title>
 
   <link
     rel="stylesheet"
@@ -17,89 +17,243 @@
 </head>
 
 <body>
-  <header>
-    <h1>MultiBrowser MVP</h1>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">M</div>
 
-    <p>
-      Perfis persistentes, mÃºltiplas abas e
-      espelhamento bÃ¡sico.
-    </p>
-  </header>
+        <div>
+          <strong>MultiBrowser</strong>
+          <span>Gerenciador de perfis</span>
+        </div>
+      </div>
 
-  <main>
-    <section class="card">
-      <h2>Novo perfil</h2>
+      <nav class="navigation">
+        <button class="nav-item active">
+          <span></span>
+          Perfis
+        </button>
 
-      <div class="grid">
+        <button class="nav-item" disabled>
+          <span></span>
+          Historico
+        </button>
+
+        <button class="nav-item" disabled>
+          <span></span>
+          Configuracoes
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status">
+          <span class="status-dot"></span>
+
+          <div>
+            <strong>Sistema operacional</strong>
+            <small>MultiBrowser ativo</small>
+          </div>
+        </div>
+
+        <span class="version">Versao 2.0</span>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <h1>Perfis do navegador</h1>
+
+          <p>
+            Crie e administre ambientes independentes.
+          </p>
+        </div>
+
+        <button
+          id="new-profile"
+          class="primary-button"
+        >
+          <span></span>
+          Novo perfil
+        </button>
+      </header>
+
+      <main class="content">
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon"></div>
+
+            <div>
+              <span>Total de perfis</span>
+              <strong id="stat-total">0</strong>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon green"></div>
+
+            <div>
+              <span>Perfis abertos</span>
+              <strong id="stat-running">0</strong>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon purple"></div>
+
+            <div>
+              <span>Total de paginas</span>
+              <strong id="stat-pages">0</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="toolbar">
+          <div class="search-box">
+            <span></span>
+
+            <input
+              id="search"
+              type="search"
+              placeholder="Pesquisar perfis..."
+            >
+          </div>
+
+          <button
+            id="refresh"
+            class="icon-button"
+            title="Atualizar"
+          >
+            
+          </button>
+        </section>
+
+        <section class="profiles-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Meus perfis</h2>
+              <p id="profile-count">Nenhum perfil cadastrado</p>
+            </div>
+          </div>
+
+          <div id="profiles"></div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <div
+    id="modal"
+    class="modal hidden"
+  >
+    <div class="modal-backdrop"></div>
+
+    <section class="modal-card">
+      <header class="modal-header">
+        <div>
+          <h2 id="modal-title">Criar perfil</h2>
+
+          <p>
+            Configure as paginas e preferncias do perfil.
+          </p>
+        </div>
+
+        <button
+          id="close-modal"
+          class="modal-close"
+        >
+          
+        </button>
+      </header>
+
+      <form id="profile-form">
+        <input
+          id="profile-id"
+          type="hidden"
+        >
+
         <label>
           Nome do perfil
 
           <input
             id="name"
-            placeholder="Ex.: Perfil de teste"
+            maxlength="80"
+            placeholder="Ex.: Perfil principal"
+            required
           >
         </label>
 
         <label>
-          Velocidade visual
+          Endereos das paginas
 
-          <select id="speed">
-            <option value="1">1x</option>
-            <option value="2">2x</option>
-            <option value="5">5x</option>
-            <option value="10">10x</option>
-          </select>
+          <textarea
+            id="urls"
+            rows="6"
+            placeholder="Digite uma URL por linha&#10;https://example.com&#10;https://www.google.com"
+          ></textarea>
+
+          <small>
+            Cada endereco ser aberto em uma pagina separada.
+          </small>
         </label>
-      </div>
 
-      <label>
-        URLs â€” uma por linha
+        <div class="form-grid">
+          <label>
+            Velocidade visual
 
-        <textarea
-          id="urls"
-          rows="6"
-          placeholder="https://example.com&#10;https://example.org"
-        ></textarea>
-      </label>
+            <select id="speed">
+              <option value="1">Normal  1x</option>
+              <option value="2">Rpida  2x</option>
+              <option value="5">Muito rpida  5x</option>
+              <option value="10">Mxima  10x</option>
+            </select>
+          </label>
 
-      <label class="check">
-        <input
-          type="checkbox"
-          id="mirror"
-        >
+          <label class="toggle-field">
+            <span>Modo espelhado</span>
 
-        Ativar modo espelhado. A primeira aba
-        tenta controlar as demais.
-      </label>
+            <div class="toggle-row">
+              <input
+                type="checkbox"
+                id="mirror"
+              >
 
-      <button id="create">
-        Criar perfil
-      </button>
+              <span>
+                Reproduzir acoes da primeira pagina
+              </span>
+            </div>
+          </label>
+        </div>
 
-      <p id="message"></p>
+        <div
+          id="form-message"
+          class="form-message"
+        ></div>
+
+        <footer class="modal-actions">
+          <button
+            type="button"
+            id="cancel-modal"
+            class="secondary-button"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+          >
+            Salvar perfil
+          </button>
+        </footer>
+      </form>
     </section>
+  </div>
 
-    <section class="card">
-      <div class="section-title">
-        <h2>Perfis</h2>
-
-        <button
-          class="secondary"
-          id="refresh"
-        >
-          Atualizar
-        </button>
-      </div>
-
-      <div id="profiles"></div>
-    </section>
-
-    <section class="notice">
-      O espelhamento deve ser utilizado somente
-      em pÃ¡ginas prÃ³prias, ambientes de teste ou
-      operaÃ§Ãµes autorizadas.
-    </section>
-  </main>
+  <div
+    id="toast"
+    class="toast"
+  ></div>
 
   <script src="app.js"></script>
 </body>

@@ -1,4 +1,4 @@
-﻿const { contextBridge, ipcRenderer } = require("electron");
+const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("api", {
   listProfiles: () =>
@@ -6,6 +6,9 @@ contextBridge.exposeInMainWorld("api", {
 
   createProfile: data =>
     ipcRenderer.invoke("profiles:create", data),
+
+  updateProfile: (id, data) =>
+    ipcRenderer.invoke("profiles:update", id, data),
 
   deleteProfile: id =>
     ipcRenderer.invoke("profiles:delete", id),
