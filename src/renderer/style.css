@@ -687,3 +687,79 @@ button {
     grid-template-columns: minmax(190px, 1fr) minmax(140px, 0.7fr) 100px 210px;
   }
 }
+
+/* Ajuste de layout dos perfis */
+
+.profile-row {
+  grid-template-columns:
+    minmax(180px, 1.1fr)
+    minmax(140px, 0.75fr)
+    100px
+    minmax(230px, auto);
+}
+
+.profile-actions {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.action-button {
+  white-space: nowrap;
+}
+
+.menu-button {
+  flex: 0 0 36px;
+}
+
+@media (max-width: 1150px) {
+  .profile-row {
+    grid-template-columns:
+      minmax(170px, 1fr)
+      minmax(125px, 0.7fr)
+      90px
+      190px;
+  }
+
+  .profile-actions {
+    justify-content: flex-start;
+  }
+
+  .action-button {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 950px) {
+  .profile-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .profile-actions {
+    justify-content: flex-start;
+  }
+}
+
+.menu-button {
+  width: auto;
+  min-width: 58px;
+  height: 34px;
+  padding: 0 10px;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.edit-button {
+  color: #cfd7ff;
+  background: #27314a;
+}
+
+.delete-button {
+  color: #ff9aa5;
+  background: rgba(178, 59, 74, 0.22);
+}
+
+.delete-button:hover {
+  background: rgba(178, 59, 74, 0.36);
+}

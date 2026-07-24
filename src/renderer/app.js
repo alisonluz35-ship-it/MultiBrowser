@@ -211,21 +211,21 @@ function renderProfiles() {
               Fechar
             </button>
 
-            <button
-              class="menu-button"
-              data-edit="${profile.id}"
-              title="Editar perfil"
-            >
-              
-            </button>
+<button
+  class="menu-button edit-button"
+  data-edit="${profile.id}"
+  title="Editar perfil"
+>
+  Editar
+</button>
 
-            <button
-              class="menu-button"
-              data-delete="${profile.id}"
-              title="Excluir perfil"
-            >
-              
-            </button>
+<button
+  class="menu-button delete-button"
+  data-delete="${profile.id}"
+  title="Excluir perfil"
+>
+  Excluir
+</button>
           </div>
         </article>
       `;
